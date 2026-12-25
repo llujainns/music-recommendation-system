@@ -10,14 +10,13 @@ from pathlib import Path
 import pandas as pd
 
 from src import eda
-from src.preprocessing import clean_albums, load_raw_albums, save_clean
+from src.preprocessing import load_clean
 from src.recommendation import MusicRecommender, evaluate, train_test_split_by_user
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--raw", default="data/csv-user_top_albums.csv")
-    ap.add_argument("--user-fraction", type=float, default=0.05, help="share of users to keep (1.0 = all)")
+    ap.add_argument("--data", default="data/albums_clean.csv")
     ap.add_argument("--max-eval-users", type=int, default=5000)
     ap.add_argument("--k-neighbors", type=int, default=50)
     ap.add_argument("--min-item-listeners", type=int, default=2)
@@ -25,12 +24,15 @@ def main():
     ap.add_argument("--out", default=".")
     a = ap.parse_args()
     out = Path(a.out)
+    (out / "results").mkdir(parents=True, exist_ok=True)
+    (out / "visualizations").mkdir(parents=True, exist_ok=True)
 
-    print("1/4 loading + cleaning ...")
-    raw = load_raw_albums(a.raw, a.user_fraction)
-    df, rep = clean_albums(raw)
-    rep["user_fraction_sampled"] = a.user_fraction
-    save_clean(df, rep, out / "data/albums_clean.csv.gz", out / "results/cleaning_report.json")
+    print("1/4 loading cleaned data ...")
+    df = load_clean(a.data)
+
+    print(f"Loaded {len(df):,} rows")
+    print(f"Users: {df['user_id'].nunique():,}")
+    print(f"Albums: {df['album_id'].nunique():,}")
 
     print("2/4 EDA ...")
     stats = eda.summary_stats(df)

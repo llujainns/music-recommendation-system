@@ -9,7 +9,26 @@ from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
 import scipy.sparse as sp
-from sklearn.metrics.pairwise import cosine_similarity
+def sparse_cosine_similarity(A, B):
+    A = A.tocsr().astype(np.float64)
+    B = B.tocsr().astype(np.float64)
+
+    dot = A @ B.T
+
+    norm_a = np.sqrt(np.asarray(A.multiply(A).sum(axis=1)).ravel())
+    norm_b = np.sqrt(np.asarray(B.multiply(B).sum(axis=1)).ravel())
+
+    denominator = norm_a[:, None] * norm_b[None, :]
+
+    result = np.zeros(dot.shape, dtype=np.float64)
+    np.divide(
+        dot.toarray(),
+        denominator,
+        out=result,
+        where=denominator > 0
+    )
+
+    return result
 
 
 # --------------------------------------------------------------------------- #
@@ -90,7 +109,7 @@ class ItemCFRecommender:
         rows, cols, vals = [], [], []
         for start in range(0, n_items, self.block_size):
             stop = min(start + self.block_size, n_items)
-            block = cosine_similarity(XT[start:stop], XT, dense_output=True)  # (b, n_items)
+            block = sparse_cosine_similarity(XT[start:stop], XT)
             for r in range(block.shape[0]):
                 block[r, start + r] = 0.0             # no self-similarity
             k = min(self.k_neighbors, n_items - 1)

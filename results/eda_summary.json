@@ -1,0 +1,16 @@
+{
+  "n_users": 23799,
+  "n_artists": 89480,
+  "n_albums": 262345,
+  "n_interactions": 1189830,
+  "total_playcount": 538288154,
+  "playcount_mean": 452.40761621408103,
+  "playcount_median": 264.0,
+  "playcount_p99": 3165.0,
+  "playcount_max": 85199,
+  "albums_per_user_mean": 49.99495777133493,
+  "albums_per_user_median": 50.0,
+  "albums_per_user_min": 39,
+  "albums_per_user_max": 50,
+  "matrix_density": 0.00019056950874358166
+}

@@ -1,0 +1,6 @@
+{
+  "train_rows": 951843,
+  "test_rows": 237987,
+  "test_fraction": 0.20001764958019214,
+  "users_with_test": 23799
+}
