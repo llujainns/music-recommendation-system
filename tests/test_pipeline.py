@@ -3,7 +3,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.preprocessing import clean_albums, load_raw_albums
+from src.preprocessing import clean_albums, load_clean, load_raw_albums, save_clean
+from src.eda import plays_per_listener
 from src.recommendation import (MusicRecommender, build_user_item_matrix, evaluate, ndcg_at_k,
                                 precision_at_k, recall_at_k, train_test_split_by_user)
 from src.make_synthetic import make_synthetic
@@ -86,3 +87,18 @@ def test_user_sampling_is_deterministic_and_whole_users(tmp_path):
     a, b = load_raw_albums(p, 0.3), load_raw_albums(p, 0.3)
     assert a.equals(b) and 0 < a.user_id.nunique() < 300
     assert (a.groupby("user_id").size() == 10).all()              # profiles not cut
+
+
+def test_names_like_na_and_none_are_kept(tmp_path):
+    p = tmp_path / "a.csv"
+    p.write_text("user_id,rank,album_name,artist_name,playcount,mbid\n1,1,NA,NAYEON,5,\n1,2,None,Meshuggah,4,\n1,3,,X,3,\n")
+    df, rep = clean_albums(load_raw_albums(p))
+    save_clean(df, rep, tmp_path / "c.csv.gz", tmp_path / "r.json")
+    assert set(load_clean(tmp_path / "c.csv.gz").album_name) == {"NA", "None"}     # only the empty cell is missing
+    assert rep["dropped_missing_essential"] == 1
+
+
+def test_plays_per_listener_sums_over_albums():
+    df = pd.DataFrame({"user_id": [1, 1, 2], "artist_name": ["A", "a", "A"], "playcount": [10, 20, 100]})
+    r = plays_per_listener(df).iloc[0]
+    assert (r.mean_plays, r.median_plays, r.albums_per_listener, r.n_listeners) == (65, 65, 1.5, 2)

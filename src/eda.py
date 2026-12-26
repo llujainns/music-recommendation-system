@@ -50,6 +50,23 @@ def top_artists(df: pd.DataFrame, n: int = 10) -> pd.DataFrame:
     return g.sort_values("total_playcount", ascending=False).head(n).reset_index(drop=True)
 
 
+def plays_per_listener(df: pd.DataFrame, n: int = 10) -> pd.DataFrame:
+    """For the top-n artists: how much one listener plays the artist, summed over ALL their albums in the list.
+
+    mean >> median means a few heavy listeners pull the average up; albums_per_listener shows how much
+    of the artist-level figure comes from having many albums rather than from replaying one album.
+    """
+    top = top_artists(df, n)
+    d = df.assign(k=df["artist_name"].str.casefold())
+    d = d[d["k"].isin(top["artist_name"].str.casefold())]
+    per = d.groupby(["k", "user_id"])["playcount"].agg(["sum", "size"]).reset_index()
+    g = per.groupby("k").agg(mean_plays=("sum", "mean"), median_plays=("sum", "median"),
+                             albums_per_listener=("size", "mean"), n_listeners=("user_id", "size"))
+    g["plays_per_album"] = d.groupby("k")["playcount"].mean()
+    g.insert(0, "artist_name", top.set_index(top["artist_name"].str.casefold())["artist_name"])
+    return g.sort_values("mean_plays", ascending=False).reset_index(drop=True).round(2)
+
+
 def top_albums(df: pd.DataFrame, n: int = 10) -> pd.DataFrame:
     g = (df.groupby("album_id").agg(album_name=("album_name", lambda s: s.mode().iat[0]),
                                     artist_name=("artist_name", lambda s: s.mode().iat[0]),
@@ -70,6 +87,7 @@ def _hbar(ax, labels, values, color=BLUE, xlabel="Total playcount"):
     for yi, v in zip(y, values):
         ax.text(v, yi, f" {v:,.0f}", va="center", fontsize=8.5, color=MUTED)
     ax.set_xlim(0, max(values) * 1.15)
+    ax.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(5))
     ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
 
 

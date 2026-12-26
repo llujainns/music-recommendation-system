@@ -7,16 +7,16 @@ import argparse
 import json
 from pathlib import Path
 
-import pandas as pd
-
 from src import eda
-from src.preprocessing import load_clean
-from src.recommendation import MusicRecommender, evaluate, train_test_split_by_user
+from src.preprocessing import clean_albums, load_clean, load_raw_albums, save_clean
+from src.recommendation import MusicRecommender, evaluate, export_examples, train_test_split_by_user
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default="data/albums_clean.csv")
+    ap.add_argument("--raw", help="raw CSV to clean first; omit to reuse the file given by --data")
+    ap.add_argument("--user-fraction", type=float, default=0.05)
+    ap.add_argument("--data", default="data/albums_clean.csv.gz")
     ap.add_argument("--max-eval-users", type=int, default=5000)
     ap.add_argument("--k-neighbors", type=int, default=50)
     ap.add_argument("--min-item-listeners", type=int, default=2)
@@ -26,6 +26,12 @@ def main():
     out = Path(a.out)
     (out / "results").mkdir(parents=True, exist_ok=True)
     (out / "visualizations").mkdir(parents=True, exist_ok=True)
+
+    if a.raw:
+        print("0/4 cleaning raw data ...")
+        clean, report = clean_albums(load_raw_albums(a.raw, a.user_fraction))
+        report["user_fraction_sampled"] = a.user_fraction
+        save_clean(clean, report, a.data, out / "results/cleaning_report.json")
 
     print("1/4 loading cleaned data ...")
     df = load_clean(a.data)
@@ -38,6 +44,7 @@ def main():
     stats = eda.summary_stats(df)
     (out / "results/eda_summary.json").write_text(json.dumps(stats, indent=2))
     eda.top_artists(df).to_csv(out / "results/top_artists.csv", index=False)
+    eda.plays_per_listener(df).to_csv(out / "results/plays_per_listener.csv", index=False)
     eda.top_albums(df).to_csv(out / "results/top_albums.csv", index=False)
     v = out / "visualizations"
     eda.plot_top_artists(df, v / "top_artists.png"); eda.plot_top_albums(df, v / "top_albums.png")
@@ -55,13 +62,7 @@ def main():
 
     print("4/4 example recommendations (model refit on ALL cleaned data) ...")
     full = MusicRecommender(a.k_neighbors, a.min_item_listeners).fit(df)
-    users = df.groupby("user_id").size().sort_values(ascending=False).index
-    examples = [users[0], users[len(users) // 2], users[-1]]
-    rows = []
-    for u in examples:
-        for m in ["popularity", "cf"]:
-            r = full.recommend_albums(u, 10, m); r.insert(0, "user_id", u); rows.append(r)
-    pd.concat(rows).to_csv(out / "results/example_recommendations.csv", index=False)
+    export_examples(full, df, out / "results")
     print(res.to_string(index=False))
 
 

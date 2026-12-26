@@ -178,6 +178,30 @@ class MusicRecommender:
                  .head(top_n)[["album_name", "artist_name", "playcount"]].reset_index(drop=True))
 
 
+def select_example_users(df: pd.DataFrame) -> dict:
+    """Five users spread over listening volume (total playcount), deterministic: {label: user_id}.
+
+    Nearly every profile has exactly 50 albums, so the number of albums cannot rank users. The very top is
+    avoided: some of those accounts look automated (many albums with ~31,000 plays each).
+    """
+    tot = df.groupby("user_id")["playcount"].sum().reset_index().sort_values(["playcount", "user_id"])
+    ids = tot["user_id"].to_numpy()
+    labels = {"90th percentile": 0.90, "75th percentile": 0.75, "median listener": 0.5,
+              "25th percentile": 0.25, "10th percentile": 0.10}
+    return {k: int(ids[round(q * (len(ids) - 1))]) for k, q in labels.items()}
+
+
+def export_examples(rec: MusicRecommender, df: pd.DataFrame, out_dir, top_n: int = 10) -> None:
+    """Write example_recommendations.csv and example_history.csv for the example users."""
+    recs, hist = [], []
+    for label, u in select_example_users(df).items():
+        for m in ["popularity", "cf"]:
+            r = rec.recommend_albums(u, top_n, m); r.insert(0, "user_id", u); recs.append(r)
+        h = rec.listening_history(u, 5); h.insert(0, "user_id", u); h.insert(1, "label", label); hist.append(h)
+    pd.concat(recs).to_csv(f"{out_dir}/example_recommendations.csv", index=False)
+    pd.concat(hist).to_csv(f"{out_dir}/example_history.csv", index=False)
+
+
 def _top_k(scores: np.ndarray, k: int) -> np.ndarray:
     k = min(k, len(scores))
     idx = np.argpartition(-scores, k - 1)[:k]

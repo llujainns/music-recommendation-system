@@ -1,61 +1,101 @@
 user_id,album_name,artist_name,score,method
-479479,Lover,Taylor Swift,1188591.0,popularity
-479479,In Rainbows,Radiohead,1178460.0,popularity
-479479,reputation,Taylor Swift,1167834.0,popularity
-479479,RENAISSANCE,Beyoncé,1108782.0,popularity
-479479,Whole Lotta Red,Playboi Carti,1021281.0,popularity
-479479,Norman Fucking Rockwell!,Lana Del Rey,1016185.0,popularity
-479479,OK Computer,Radiohead,994304.0,popularity
-479479,folklore,Taylor Swift,976969.0,popularity
-479479,THE TORTURED POETS DEPARTMENT: THE ANTHOLOGY,Taylor Swift,934402.0,popularity
-479479,BRAT,Charli xcx,927921.0,popularity
-479479,New is Now,NouerA,27.08433894824885,cf
-479479,HOUSE OF TRICKY : SPUR,xikers,24.67310585975841,cf
-479479,First Howling : ME,&TEAM,22.293077184963884,cf
-479479,DREAMSCAPE,NCT DREAM,22.222767648488137,cf
-479479,We Go Up,NCT DREAM,21.93098372104608,cf
-479479,Sticker - The 3rd Album,NCT 127,20.363749355835225,cf
-479479,The Summer Hikaru Died (Original Series Soundtrack),taro umebayashi,20.198556877045444,cf
-479479,NCT #127 Neo Zone - The 2nd Album,NCT 127,20.00996779424414,cf
-479479,NCT RESONANCE Pt. 1 - The 2nd Album,NCT,19.433672934577967,cf
-479479,Perfume - The 1st Mini Album,NCT DOJAEJUNG,19.049149201038496,cf
-240366,Lover,Taylor Swift,1188591.0,popularity
-240366,In Rainbows,Radiohead,1178460.0,popularity
-240366,reputation,Taylor Swift,1167834.0,popularity
-240366,RENAISSANCE,Beyoncé,1108782.0,popularity
-240366,Whole Lotta Red,Playboi Carti,1021281.0,popularity
-240366,Norman Fucking Rockwell!,Lana Del Rey,1016185.0,popularity
-240366,OK Computer,Radiohead,994304.0,popularity
-240366,folklore,Taylor Swift,976969.0,popularity
-240366,THE TORTURED POETS DEPARTMENT: THE ANTHOLOGY,Taylor Swift,934402.0,popularity
-240366,BRAT,Charli xcx,927921.0,popularity
-240366,To Pimp a Butterfly,Kendrick Lamar,14.342967458122438,cf
-240366,Atrocity Exhibition,Danny Brown,14.305158230633177,cf
-240366,LP!,JPEGMAFIA,13.893279592225763,cf
-240366,Beware of the Monkey,Mike,13.259479647329282,cf
-240366,SCARING THE HOES,JPEGMAFIA,13.03772486530575,cf
-240366,Flower Boy,"Tyler, The Creator",12.456396566115103,cf
-240366,CALL ME IF YOU GET LOST,"Tyler, The Creator",11.7576967276331,cf
-240366,NEGRO,Pink Siifu,10.947852261682492,cf
-240366,Mr. Morale & the Big Steppers,Kendrick Lamar,10.715431068265966,cf
-240366,Doris,Earl Sweatshirt,10.537949839342868,cf
-247748,Blonde,Frank Ocean,1612688.0,popularity
-247748,Lover,Taylor Swift,1188591.0,popularity
-247748,In Rainbows,Radiohead,1178460.0,popularity
-247748,reputation,Taylor Swift,1167834.0,popularity
-247748,RENAISSANCE,Beyoncé,1108782.0,popularity
-247748,Whole Lotta Red,Playboi Carti,1021281.0,popularity
-247748,Norman Fucking Rockwell!,Lana Del Rey,1016185.0,popularity
-247748,OK Computer,Radiohead,994304.0,popularity
-247748,folklore,Taylor Swift,976969.0,popularity
-247748,THE TORTURED POETS DEPARTMENT: THE ANTHOLOGY,Taylor Swift,934402.0,popularity
-247748,Wide Range,Stoneface & Terminal,1.6623904829922587,cf
-247748,Evolution,Paul van Dyk,1.381694076539401,cf
-247748,Punk Goes Pop 5,Mayday Parade,1.2783294731488355,cf
-247748,Time Fragments,LoFi Waiter,1.1858242383615696,cf
-247748,Valdosta EP,Mayday Parade,1.184148323913075,cf
-247748,Silhouettes,Avicii,1.1014131490034897,cf
-247748,Rage Valley EP,Knife Party,1.0687439976614859,cf
-247748,Fyuti,Bola,1.0250097886676626,cf
-247748,ORIGIN (LIMITED EDITION),Evanescence,1.0179599884592938,cf
-247748,High You Are (Remixes),What So Not,0.9874963643174073,cf
+454923,Blonde,Frank Ocean,1612688.0,popularity
+454923,In Rainbows,Radiohead,1178460.0,popularity
+454923,RENAISSANCE,Beyoncé,1108782.0,popularity
+454923,Whole Lotta Red,Playboi Carti,1021281.0,popularity
+454923,Norman Fucking Rockwell!,Lana Del Rey,1016185.0,popularity
+454923,OK Computer,Radiohead,994304.0,popularity
+454923,BRAT,Charli xcx,927921.0,popularity
+454923,AM,Arctic Monkeys,839361.0,popularity
+454923,Chromatica,Lady Gaga,832958.0,popularity
+454923,Melodrama,Lorde,821934.0,popularity
+454923,Midnights (3am Edition),Taylor Swift,50.5181585477533,cf
+454923,evermore,Taylor Swift,50.26440533323914,cf
+454923,evermore (deluxe version),Taylor Swift,47.37503374153293,cf
+454923,folklore (deluxe version),Taylor Swift,44.01939421236373,cf
+454923,1989 (Deluxe),Taylor Swift,39.070649000440866,cf
+454923,emails i can't send,Sabrina Carpenter,36.15073815568103,cf
+454923,The Life of a Showgirl,Taylor Swift,35.0881378038831,cf
+454923,emails i can’t send fwd:,Sabrina Carpenter,33.73527739494554,cf
+454923,1989 (Taylor's Version) [Deluxe],Taylor Swift,33.491647791085086,cf
+454923,The Rise and Fall of a Midwest Princess,Chappell Roan,31.62059992035363,cf
+323978,Blonde,Frank Ocean,1612688.0,popularity
+323978,Lover,Taylor Swift,1188591.0,popularity
+323978,In Rainbows,Radiohead,1178460.0,popularity
+323978,reputation,Taylor Swift,1167834.0,popularity
+323978,RENAISSANCE,Beyoncé,1108782.0,popularity
+323978,Norman Fucking Rockwell!,Lana Del Rey,1016185.0,popularity
+323978,OK Computer,Radiohead,994304.0,popularity
+323978,folklore,Taylor Swift,976969.0,popularity
+323978,THE TORTURED POETS DEPARTMENT: THE ANTHOLOGY,Taylor Swift,934402.0,popularity
+323978,BRAT,Charli xcx,927921.0,popularity
+323978,Perfect View,Lust for Youth,18.74805212061259,cf
+323978,A Great Chaos,Ken Carson,17.431970590860303,cf
+323978,The World,Croatian Amor,16.036128927346063,cf
+323978,2 Alivë,Yeat,15.909791743684767,cf
+323978,UTOPIA,Travis Scott,14.923391038181478,cf
+323978,X,Ken Carson,14.5698365543778,cf
+323978,Eternal Atake (Deluxe) - LUV vs. The World 2,Lil Uzi Vert,13.979300202761092,cf
+323978,No Stylist,Destroy Lonely,13.899025370196464,cf
+323978,2 Alivë (Geëk Pack),Yeat,13.07121937065902,cf
+323978,The Fool,Bladee,12.699755706499966,cf
+41868,Blonde,Frank Ocean,1612688.0,popularity
+41868,Lover,Taylor Swift,1188591.0,popularity
+41868,In Rainbows,Radiohead,1178460.0,popularity
+41868,reputation,Taylor Swift,1167834.0,popularity
+41868,RENAISSANCE,Beyoncé,1108782.0,popularity
+41868,Whole Lotta Red,Playboi Carti,1021281.0,popularity
+41868,OK Computer,Radiohead,994304.0,popularity
+41868,folklore,Taylor Swift,976969.0,popularity
+41868,AM,Arctic Monkeys,839361.0,popularity
+41868,Chromatica,Lady Gaga,832958.0,popularity
+41868,Lover,Taylor Swift,27.550866772016146,cf
+41868,folklore,Taylor Swift,24.653422775611382,cf
+41868,Short n' Sweet,Sabrina Carpenter,24.13352351868327,cf
+41868,SOUR,Olivia Rodrigo,23.991297417602688,cf
+41868,reputation,Taylor Swift,23.29433468792732,cf
+41868,Brat and it’s completely different but also still brat,Charli xcx,20.78960781791952,cf
+41868,Midnights (3am Edition),Taylor Swift,20.656846693258988,cf
+41868,Happier Than Ever,Billie Eilish,20.553219326421367,cf
+41868,RENAISSANCE,Beyoncé,20.41144645797328,cf
+41868,1989 (Taylor's Version),Taylor Swift,20.29614500797091,cf
+313473,Blonde,Frank Ocean,1612688.0,popularity
+313473,Lover,Taylor Swift,1188591.0,popularity
+313473,reputation,Taylor Swift,1167834.0,popularity
+313473,RENAISSANCE,Beyoncé,1108782.0,popularity
+313473,Whole Lotta Red,Playboi Carti,1021281.0,popularity
+313473,Norman Fucking Rockwell!,Lana Del Rey,1016185.0,popularity
+313473,folklore,Taylor Swift,976969.0,popularity
+313473,THE TORTURED POETS DEPARTMENT: THE ANTHOLOGY,Taylor Swift,934402.0,popularity
+313473,BRAT,Charli xcx,927921.0,popularity
+313473,SOS,SZA,874217.0,popularity
+313473,Loveless,my bloody valentine,16.230306881643372,cf
+313473,Amnesiac,Radiohead,15.855540668497568,cf
+313473,Stratosphere,Duster,12.05743043509995,cf
+313473,Twin Fantasy,Car Seat Headrest,11.19605492161125,cf
+313473,The Money Store,Death Grips,9.66781696479369,cf
+313473,Turn on the Bright Lights,Interpol,9.346420368792272,cf
+313473,Pablo Honey,Radiohead,9.285369478460552,cf
+313473,Pink Moon,Nick Drake,9.282484735200335,cf
+313473,Elliott Smith,Elliott Smith,9.25881215601191,cf
+313473,XO,Elliott Smith,8.897999769772275,cf
+27478,Blonde,Frank Ocean,1612688.0,popularity
+27478,Lover,Taylor Swift,1188591.0,popularity
+27478,In Rainbows,Radiohead,1178460.0,popularity
+27478,reputation,Taylor Swift,1167834.0,popularity
+27478,RENAISSANCE,Beyoncé,1108782.0,popularity
+27478,Whole Lotta Red,Playboi Carti,1021281.0,popularity
+27478,Norman Fucking Rockwell!,Lana Del Rey,1016185.0,popularity
+27478,OK Computer,Radiohead,994304.0,popularity
+27478,folklore,Taylor Swift,976969.0,popularity
+27478,THE TORTURED POETS DEPARTMENT: THE ANTHOLOGY,Taylor Swift,934402.0,popularity
+27478,Toxicity,System of a Down,7.115812882710861,cf
+27478,Hesitant Alien,Gerard Way,5.850410839628775,cf
+27478,Life on the Murder Scene,My Chemical Romance,5.810990604611413,cf
+27478,Nimrod,Green Day,5.495341180372764,cf
+27478,Nightmare,Avenged Sevenfold,5.259114968973008,cf
+27478,A Fever You Can't Sweat Out,Panic! at the Disco,5.2175896582800565,cf
+27478,Appetite for Destruction,Guns N' Roses,5.214294289110056,cf
+27478,From Under the Cork Tree,Fall Out Boy,4.979397650392871,cf
+27478,The Black Parade / Living With Ghosts (The 10th Anniversary Edition),My Chemical Romance,4.876400449167579,cf
+27478,Dark Horse,Nickelback,4.7311505495424235,cf

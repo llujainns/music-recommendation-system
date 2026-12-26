@@ -1,0 +1,17 @@
+{
+  "rows_raw": 23822550,
+  "n_users": 476451,
+  "missing_user_album_artist": 0,
+  "nonpositive_playcount": 0,
+  "mbid_missing": 5732221,
+  "exact_duplicates": 163,
+  "playcount_mean": 453.48911594266775,
+  "album_name_extra_spaces": 11493,
+  "artist_name_extra_spaces": 1759,
+  "blank_after_normalisation": 17,
+  "duplicates_merged": 2036,
+  "rows_clean": 23820497,
+  "n_artists": 480534,
+  "n_albums": 1827283,
+  "total_playcount": 10803266515
+}
