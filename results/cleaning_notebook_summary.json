@@ -1,0 +1,14 @@
+{
+  "source": "printed outputs of notebooks/data_cleaning.ipynb (Ibrahim Al-Omoush); input was the pre-cleaned albums_clean.parquet",
+  "rows_input": 23822363,
+  "n_users": 476451,
+  "mbid_missing": 5732142,
+  "album_name_extra_spaces": 11430,
+  "artist_name_extra_spaces": 1735,
+  "exact_duplicates": 0,
+  "duplicates_merged": 218,
+  "rows_clean": 23822145,
+  "n_artists": 482005,
+  "n_albums": 1831743,
+  "total_playcount": 10803190731
+}

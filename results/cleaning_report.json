@@ -1,0 +1,29 @@
+{
+  "rows_raw": 1189950,
+  "columns": [
+    "user_id",
+    "rank",
+    "album_name",
+    "artist_name",
+    "playcount",
+    "mbid"
+  ],
+  "missing_before": {
+    "user_id": 0,
+    "rank": 0,
+    "album_name": 0,
+    "artist_name": 0,
+    "playcount": 0,
+    "mbid": 286888
+  },
+  "dropped_missing_essential": 1,
+  "dropped_nonpositive_playcount": 0,
+  "duplicate_user_album_rows": 104,
+  "rows_after_aggregation": 1189845,
+  "rows_merged_by_aggregation": 104,
+  "rows_clean": 1189845,
+  "n_users": 23799,
+  "n_albums": 262123,
+  "n_artists": 89425,
+  "user_fraction_sampled": 0.05
+}

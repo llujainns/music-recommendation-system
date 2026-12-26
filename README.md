@@ -24,23 +24,26 @@ pytest -q                                   # unit tests (no dataset needed)
 
 # Option A - one command (clean -> EDA -> evaluate -> examples)
 python run_pipeline.py --raw data/csv-user_top_albums.csv --user-fraction 0.05
-python -m src.make_report                   # writes reports/report.md + reports/presentation.pptx
+python -m src.audit_full                    # full-dataset cleaning audit (needs ~11 GB RAM)
+python -m src.make_report                   # writes reports/Final_Report.md + reports/presentation.pptx
 
-# Option B - notebooks, run in order, from inside notebooks/
-#   data_cleaning -> data_analysis -> recommendation_model -> evaluation
+# Option B - run src.audit_full once, then the notebooks in order from inside notebooks/
+#   sample_preparation -> data_analysis -> recommendation_model -> evaluation
 ```
+`data_cleaning.ipynb` is the full-dataset cleaning study: it runs on Google Colab only (it reads files from Google Drive) and is not needed for the steps above.
+
 `--user-fraction` keeps a reproducible fraction of *users* (whole profiles). 0.05 is comfortable on a laptop; raise it
 (up to 1.0) if you have the RAM. Notebook settings can also be set via env vars `MRS_RAW`, `MRS_USER_FRACTION`, `MRS_MAX_EVAL_USERS`.
 
 ## Structure
 ```
 data/            raw CSV (git-ignored) + albums_clean.csv.gz (generated)
-notebooks/       data_cleaning, data_analysis, recommendation_model, evaluation (.ipynb)
-src/             preprocessing.py, recommendation.py, eda.py, make_report.py, make_synthetic.py
+notebooks/       data_cleaning (Colab, full data), sample_preparation, data_analysis, recommendation_model, evaluation (.ipynb)
+src/             preprocessing.py, recommendation.py, eda.py, audit_full.py, make_report.py, make_synthetic.py
 tests/           pytest unit tests
 visualizations/  generated PNG charts
 results/         generated JSON/CSV (cleaning report, EDA stats, metrics, example recommendations)
-reports/         generated report.md and presentation.pptx
+reports/         generated Final_Report.md and presentation.pptx
 run_pipeline.py  end-to-end script
 ```
 

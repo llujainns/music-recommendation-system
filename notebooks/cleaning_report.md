@@ -6,7 +6,7 @@
 
 ## 1. Goal
 
-Turn the raw Last.fm listening data into a clean dataset that is ready for analysis (Data Analysis & Visualization) and for the recommendation model (TF-IDF + Cosine Similarity + Popularity Score).
+Turn the raw Last.fm listening data into a clean dataset that is ready for analysis (Data Analysis & Visualization) and for the recommendation model (item-based collaborative filtering with cosine similarity, compared with a popularity baseline).
 
 ## 2. Data Sources
 
@@ -22,6 +22,9 @@ Each row of the albums file is one album in one user's top-50 list:
 - `album_name`, `artist_name`: album and artist names
 - `playcount`: how many times the user played the album
 - `mbid`: MusicBrainz ID of the album (optional)
+
+> **Input note:** `albums_clean.parquet` had already been partly cleaned. The public raw CSV has 23,822,550 rows, including 163 exact duplicates; see `results/full_dataset_audit.json`.
+> The final models use a 5% sample of users taken from the public CSV by `sample_preparation.ipynb`, not `cleaned_data.parquet`.
 
 ## 3. Summary: Before vs After
 
@@ -50,7 +53,7 @@ The files were loaded with Pandas (`read_csv`, `read_parquet` with `dtype_backen
 - `users_clean.csv` has no missing values.
 
 ### 4.3 Text Cleaning
-The computer treats `"Pink Floyd"` and `"Pink  Floyd"` as two different artists, which splits counts and confuses TF-IDF.
+The computer treats `"Pink Floyd"` and `"Pink  Floyd"` as two different artists, which splits counts and makes one album look like two to the recommendation model.
 - Every run of spaces/tabs was replaced with one space (`str.replace(r"\s+", " ", regex=True)`), then the ends were stripped (`str.strip()`).
 - Fixed: **11,430 album names** and **1,735 artist names**. After cleaning: **0** problems (checked with `assert`).
 - Original capitalisation was kept so names display correctly.
@@ -93,5 +96,5 @@ The computer treats `"Pink Floyd"` and `"Pink  Floyd"` as two different artists,
 ## 6. Notes for the Team
 
 - **Analysis:** use `playcount` for "most listened" charts and `log_playcount` for distribution plots (the raw distribution is very skewed).
-- **Recommendation model:** build `combined_features` from the cleaned `artist_name` + `album_name` (lower-case them for TF-IDF). Use summed `playcount` per album as the Popularity Score, grouped by the **lower-cased** artist + album names: duplicates were merged only within each user, so `Album` and `album` can still appear as two albums across different users.
+- **Recommendation model:** item-based collaborative filtering on a user × album matrix with `log1p(playcount)` values. Identify an album by its lower-cased `artist_name` + `album_name`. The popularity baseline is the summed `playcount` per album, grouped by the **lower-cased** artist + album names: duplicates were merged only within each user, so `Album` and `album` can still appear as two albums across different users.
 - **Evaluation:** `interaction_strength` can be used to pick each user's strongest albums as ground truth for Precision@K.

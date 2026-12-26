@@ -36,7 +36,9 @@ def load_raw_albums(path: str | Path, user_fraction: float = 1.0,
                     chunksize: int = 1_000_000, nrows: int | None = None) -> pd.DataFrame:
     """Read the albums CSV in chunks, optionally keeping only a fraction of users."""
     parts = []
-    reader = pd.read_csv(path, chunksize=chunksize, nrows=nrows, dtype={"mbid": "string"})
+    # keep_default_na=False: "NA", "None", "null" are real album/artist names; only empty cells are missing
+    reader = pd.read_csv(path, chunksize=chunksize, nrows=nrows, dtype={"mbid": "string"},
+                         keep_default_na=False, na_values=[""])
     for chunk in reader:
         chunk.columns = [c.strip().lower() for c in chunk.columns]
         uid = pd.to_numeric(chunk["user_id"], errors="coerce")
@@ -140,4 +142,4 @@ def save_clean(df: pd.DataFrame, report: dict, out_csv: str | Path, out_report: 
 
 
 def load_clean(path: str | Path) -> pd.DataFrame:
-    return pd.read_csv(path, dtype={"mbid": "string"})
+    return pd.read_csv(path, dtype={"mbid": "string"}, keep_default_na=False, na_values=[""])
